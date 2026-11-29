@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta:__legacy__"
+
+[project]
+name = "euets-calculator"
+version = "1.0.3"
+license = {text = "MIT"}
+description = "EU ETS, FuelEU Maritime and CII compliance calculator for shipowners"
+keywords = ["maritime", "eu-ets", "fueleu", "cii", "carbon", "offshore", "engineering"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+requires-python = ">=3.10"
+dependencies = [
+    # Required by the euets-calc console script (cli.py imports click unconditionally)
+    "click>=8.1",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0", "pytest-cov>=4.0"]
+dev = [
+    # superset used by `make install`
+    "click>=8.1",
+    "pydantic>=2.0",
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+euets-calc = "euets_calculator.cli:main"
+
+[project.urls]
+Homepage = "https://ingeniat.pro"
+Documentation = "https://ingeniat.pro/eu-ets-calculator/"
+Source = "https://github.com/ingeniat-es/euets-calculator"
+
+[tool.setuptools.packages.find]
+where = ["src"]
