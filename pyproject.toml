@@ -8,6 +8,7 @@ version = "1.0.3"
 license = {text = "MIT"}
 description = "EU ETS, FuelEU Maritime and CII compliance calculator for shipowners"
 keywords = ["maritime", "eu-ets", "fueleu", "cii", "carbon", "offshore", "engineering"]
+readme = "README.md"
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
