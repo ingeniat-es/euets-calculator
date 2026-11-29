@@ -106,6 +106,12 @@ for result in results:
 python3 -m pytest -q
 ```
 
+## Citation
+
+If you use this package in research or a published calculation, cite the software via [`CITATION.cff`](CITATION.cff):
+
+> Ingeniat Estudios y Proyectos SL (2026). *EU ETS Maritime Compliance Calculator*, version 1.0.3. https://github.com/ingeniat-es/euets-calculator
+
 ## License
 
 MIT — Copyright 2026 Ingeniat Estudios y Proyectos SL.

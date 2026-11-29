@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "EU ETS Maritime Compliance Calculator"
+version: "1.0.3"
+date-released: 2026-11-29
+license: MIT
+abstract: "A Python package and command-line tool for EU ETS, FuelEU Maritime and CII maritime compliance calculations."
+authors:
+  - name: "Ingeniat Estudios y Proyectos SL"
+    website: "https://ingeniat.pro"
+repository-code: "https://github.com/ingeniat-es/euets-calculator"
+url: "https://ingeniat.pro/eu-ets-calculator/"
+keywords:
+  - maritime
+  - eu-ets
+  - fueleu
+  - cii
+  - carbon
+  - compliance
