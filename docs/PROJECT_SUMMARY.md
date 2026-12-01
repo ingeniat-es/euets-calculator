@@ -9,7 +9,7 @@ This repository contains the package: source, tests, examples and documentation.
 
 | Property | Value |
 |---|---|
-| Version | 1.0.4 |
+| Version | 1.0.5 |
 | License | MIT — Copyright 2026 Ingeniat Estudios y Proyectos SL |
 | Python | >=3.10 |
 | Dependencies | click>=8.1, pydantic>=2.0 |
