@@ -29,12 +29,14 @@ from euets_calculator.schemas.ets import ETSInput, ETSResult
 # correct, published IMO table values (3.206 and 1.375) to incorrect ones
 # (3.19 and 1.374) by a prior "audit" pass that mistakenly believed it was
 # fixing an error. Verified directly against MEPC.281(70)'s CF table:
-#   Diesel/Gas Oil = 3.206, HFO = 3.114, LPG Propane = 3.000,
+#   Diesel/Gas Oil = 3.206, LFO = 3.151, HFO = 3.114, LPG Propane = 3.000,
 #   LPG Butane = 3.030, LNG = 2.750, Methanol = 1.375, Ethanol = 1.913.
+# CORRECTED (1.0.4): LFO had been lumped to HFO's 3.114; Annex I Part A
+# point 2 of Reg. (EU) 2015/757 gives LFO its own value of 3.151.
 EMISSION_FACTORS: dict[str, Decimal] = {
     "VLSFO": Decimal("3.114"),
     "LSFO": Decimal("3.114"),
-    "LFO": Decimal("3.114"),
+    "LFO": Decimal("3.151"),
     "HFO": Decimal("3.114"),
     "MGO": Decimal("3.206"),
     "LSMGO": Decimal("3.206"),

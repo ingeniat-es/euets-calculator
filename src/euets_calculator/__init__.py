@@ -1,5 +1,5 @@
 """EU ETS Maritime Compliance Calculator."""
-__version__ = "1.0.3"
+__version__ = "1.0.4"
 
 from euets_calculator.engines.ets_engine import ETSEngine
 from euets_calculator.engines.allocation_engine import CharterpartyAllocationEngine

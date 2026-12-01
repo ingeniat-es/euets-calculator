@@ -5,7 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [1.0.4] — 2026-12-01 — LFO emission-factor correction
 
+### Fixed
+- **LFO emission factor corrected from 3.114 to 3.151 t CO₂/t fuel.** LFO (ISO 8217 grades RMA–RMD)
+  had been lumped to HFO's value of 3.114. Annex I Part A point 2 of Regulation (EU) 2015/757 gives
+  LFO its own factor of 3.151, distinct from HFO. A ship burning LFO that used the previous factor
+  would have under-reported CO₂ by approximately 1.2%.
+- Comment block updated to list LFO as a distinct fuel grade with its own factor.
+
+### Changed
+- `test_lfo_emissions` expected value updated from 2179.8000 to 2205.7000 to match the corrected factor.
+
+---
+
+## [1.0.3] — 2026-11-29 — FuelEU auditability precision pass and repository cleanup
 ## [1.0.3] — 2026-11-29 — FuelEU auditability precision pass and repository cleanup
 
 ### Added

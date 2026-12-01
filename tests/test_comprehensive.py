@@ -50,10 +50,10 @@ class TestETSEngineComprehensive:
         assert results[0].emissions_tCO2 == Decimal('2179.8000')  # 1000 x 3.114 x 0.70 (2025)
 
     def test_lfo_emissions(self):
-        """Test LFO emission factor (defaults to 3.114)."""
+        """Test LFO emission factor (3.151 per Annex I Part A point 2)."""
         fr = self._create_fuel_record('LFO', 1000)
         results = self.engine.compute([fr], 2025, Decimal('80'), Decimal('1.0'))
-        assert results[0].emissions_tCO2 == Decimal('2179.8000')  # 1000 x 3.114 x 0.70 (2025)
+        assert results[0].emissions_tCO2 == Decimal('2205.7000')  # 1000 x 3.151 x 0.70 (2025)
 
     def test_dfo_emissions(self):
         """Test DFO emission factor (alias for diesel/gas oil, 3.206 per IMO MEPC.281(70))."""
