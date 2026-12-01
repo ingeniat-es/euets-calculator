@@ -2,7 +2,7 @@
 
 A Python package and command-line tool for maritime carbon compliance calculations.
 
-[![PyPI version](https://img.shields.io/pypi/v/euets-calculator.svg)](https://pypi.org/project/euets-calculator/) · Version 1.0.5 · Python ≥ 3.10 · MIT · [ingeniat.pro](https://ingeniat.pro)
+[![PyPI version](https://img.shields.io/pypi/v/euets-calculator.svg?cacheBust=20261201)](https://pypi.org/project/euets-calculator/) · Version 1.0.5 · Python ≥ 3.10 · MIT · [ingeniat.pro](https://ingeniat.pro)
 
 ## What it does
 
