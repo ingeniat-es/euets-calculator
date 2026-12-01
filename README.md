@@ -2,7 +2,7 @@
 
 A Python package and command-line tool for maritime carbon compliance calculations.
 
-[![PyPI version](https://img.shields.io/pypi/v/euets-calculator.svg)](https://pypi.org/project/euets-calculator/) · Version 1.0.3 · Python ≥ 3.10 · MIT · [ingeniat.pro](https://ingeniat.pro)
+[![PyPI version](https://img.shields.io/pypi/v/euets-calculator.svg)](https://pypi.org/project/euets-calculator/) · Version 1.0.5 · Python ≥ 3.10 · MIT · [ingeniat.pro](https://ingeniat.pro)
 
 ## What it does
 
@@ -116,7 +116,7 @@ python3 -m pytest -q
 
 If you use this package in research or a published calculation, cite the software via [`CITATION.cff`](CITATION.cff):
 
-> Ingeniat Estudios y Proyectos SL (2026). *EU ETS Maritime Compliance Calculator*, version 1.0.3. https://github.com/ingeniat-es/euets-calculator
+> Ingeniat Estudios y Proyectos SL (2026). *EU ETS Maritime Compliance Calculator*, version 1.0.5. https://github.com/ingeniat-es/euets-calculator
 
 ## License
 

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "EU ETS Maritime Compliance Calculator"
-version: "1.0.3"
+version: "1.0.5"
 date-released: 2026-11-29
 license: MIT
 abstract: "A Python package and command-line tool for EU ETS, FuelEU Maritime and CII maritime compliance calculations."

@@ -9,7 +9,7 @@ This repository contains the package: source, tests, examples and documentation.
 
 | Property | Value |
 |---|---|
-| Version | 1.0.3 |
+| Version | 1.0.4 |
 | License | MIT — Copyright 2026 Ingeniat Estudios y Proyectos SL |
 | Python | >=3.10 |
 | Dependencies | click>=8.1, pydantic>=2.0 |
@@ -68,7 +68,7 @@ This repository contains the package: source, tests, examples and documentation.
 4. Multi-fuel — 12+ fuel types with emission factors from the regulations
 5. CLI and Python API
 6. FuelEU exact unrounded values for regulatory auditability
-7. Regulatory corrections from audit passes 1.0.1–1.0.3
+7. Regulatory corrections from audit passes 1.0.1–1.0.4
 
 ## Quick start
 

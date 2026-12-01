@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta:__legacy__"
 
 [project]
 name = "euets-calculator"
-version = "1.0.4"
+version = "1.0.5"
 license = {text = "MIT"}
 description = "EU ETS, FuelEU Maritime and CII compliance calculator for shipowners"
 keywords = ["maritime", "eu-ets", "fueleu", "cii", "carbon", "offshore", "engineering"]

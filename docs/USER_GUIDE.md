@@ -799,7 +799,7 @@ MIT License
 
 | Version | Date | Changes |
 |---------|------|---------|
-| 1.0.3 | 2026-11-29 | FuelEU auditability precision pass; repo/docs cleanup |
+| 1.0.4 | 2026-11-29 | FuelEU auditability precision pass; repo/docs cleanup |
 | 1.0.2 | 2026-08-16 | FuelEU compliance-model audit fix |
 | 1.0.1 | 2026-08-16 | CII compliance audit fix |
 | 1.0.0 | 2026-08-11 | Initial release: EU ETS, FuelEU, CII, Charterparty Allocation |

@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
-## [1.0.4] — 2026-12-01 — LFO emission-factor correction
+## [1.0.5] — 2026-12-01 — LFO emission-factor correction
 
 ### Fixed
 - **LFO emission factor corrected from 3.114 to 3.151 t CO₂/t fuel.** LFO (ISO 8217 grades RMA–RMD)
