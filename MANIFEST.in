@@ -1,1 +1,6 @@
 include CITATION.cff
+
+# Ship the test suite so an unpacked sdist can be verified without an install.
+# conftest.py must be included: it is what makes the src/ layout importable when
+# the tests are run from the extracted tree.
+recursive-include tests *.py

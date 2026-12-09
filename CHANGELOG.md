@@ -22,6 +22,12 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   it is corrected by the same change.
 - `get_coverage_factor()` is now **case-insensitive**. `voyage_type="extra"` previously
   fell through to the 75% planning default instead of 50%.
+- **The source distribution now ships `tests/conftest.py` and `tests/__init__.py`.**
+  setuptools was including the `test_*.py` modules but not the rest of the package's test
+  directory, so an unpacked sdist could not collect its own tests. This became a hard
+  failure once the per-module `sys.path` hacks were replaced by `conftest.py`. `MANIFEST.in`
+  now uses `recursive-include tests *.py`; verified by extracting the sdist to a clean
+  directory and running the suite from it (173 passed).
 
 ### Changed
 - **Breaking:** `get_coverage_factor()` raises `ValueError` for a `voyage_type` it does not
