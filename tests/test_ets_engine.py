@@ -1,7 +1,4 @@
 """Tests for EU ETS engine."""
-import sys
-sys.path.insert(0, '../src')
-
 from decimal import Decimal
 from euets_calculator.engines.ets_engine import ETSEngine
 from euets_calculator.models.fuel import FuelRecord

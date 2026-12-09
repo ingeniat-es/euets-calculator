@@ -11,13 +11,6 @@ Tests cover:
 - Integration workflows
 """
 
-import sys
-import os
-import json
-import tempfile
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-
 import pytest
 from decimal import Decimal
 

@@ -23,11 +23,6 @@ parameters so that any regulatory drift in the engine is caught immediately:
 Golden-case convention: every expected value below is hand-computed from the
 official parameters — NOT derived from the engine output.
 """
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-
 from decimal import Decimal
 
 import pytest

@@ -47,6 +47,13 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - 173 tests pass (165 existing plus 8 new in `tests/test_ets_coverage.py`) covering INTRA,
   EXTRA, lower-case input, MIXED, unknown-value rejection, explicit override, mixed-type
   record lists and `compute_voyage_aggregate()`.
+- **Test modules no longer carry their own `sys.path` manipulation.** A shared
+  `tests/conftest.py` makes the `src/` layout importable, so every test file can now be run
+  individually and from any working directory. Previously only `test_accuracy.py` and
+  `test_comprehensive.py` resolved the path robustly, `test_ets_engine.py` used a bare
+  `'../src'` that depended on the working directory, and `test_ets_coverage.py` relied on
+  another module having run first. Running a single file against the old layout raised
+  `ModuleNotFoundError` even though the full directory run passed.
 
 ---
 
