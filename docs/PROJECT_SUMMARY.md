@@ -5,11 +5,11 @@
 `euets-calculator` is a Python package and CLI for maritime carbon compliance calculations.
 This repository contains the package: source, tests, examples and documentation.
 
-## Current state (verified 2026-11-29)
+## Current state (verified 2026-12-09)
 
 | Property | Value |
 |---|---|
-| Version | 1.0.5 |
+| Version | 1.0.6 |
 | License | MIT — Copyright 2026 Ingeniat Estudios y Proyectos SL |
 | Python | >=3.10 |
 | Dependencies | click>=8.1, pydantic>=2.0 |

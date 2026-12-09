@@ -172,7 +172,7 @@ class ETSEngine:
         for fr in fuel_records:
             if fr.quantity_mt < 0:
                 raise ValueError(f"quantity_mt cannot be negative for fuel {fr.fuel_type}")
-            cf = coverage_factor if coverage_factor is not None else COVERAGE_INTRA
+            cf = coverage_factor if coverage_factor is not None else self.get_coverage_factor(fr.voyage_type)
             fuel_key = fr.fuel_type.upper()
             if fuel_key not in EMISSION_FACTORS:
                 # AUDIT FIX: previously silently defaulted to HFO's factor
@@ -299,19 +299,17 @@ class ETSEngine:
         extra-EU/EEA voyages (50% covered, i.e. 50% each way). There is no
         regulatory "mixed voyage" category.
 
-        AUDIT NOTE: `voyage_type="MIXED"` (or any string other than
-        "INTRA"/"EXTRA") falls through to a flat 75% -- the numeric
-        midpoint of the two regulatory values. This is a PLANNING DEFAULT
-        internal to this codebase, not a regulatory value, and callers
-        should not treat it as authoritative for actual compliance
-        reporting. Prefer passing an explicit `eu_ets_coverage` (which
-        always takes precedence) when the real intra/extra-EU split for a
-        mixed-itinerary voyage is known.
+        Input is case-insensitive. "MIXED" returns 0.75, a planning default
+        and not a regulatory value. Any other value raises ValueError. An
+        explicit `eu_ets_coverage` always takes precedence.
         """
         if eu_ets_coverage is not None:
             return eu_ets_coverage
-        if voyage_type == "INTRA":
+        kind = voyage_type.upper()
+        if kind == "INTRA":
             return COVERAGE_INTRA
-        elif voyage_type == "EXTRA":
+        if kind == "EXTRA":
             return COVERAGE_EXTRA
-        return Decimal("0.75")  # Planning default only -- see docstring above
+        if kind == "MIXED":
+            return Decimal("0.75")  # planning default, not regulatory
+        raise ValueError(f"Unknown voyage_type {voyage_type!r}")

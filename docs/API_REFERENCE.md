@@ -1,6 +1,6 @@
 # EU ETS Calculator — API Reference
 
-**Package:** `euets-calculator` v1.0.5 · **Python ≥ 3.10** · **License:** MIT
+**Package:** `euets-calculator` v1.0.6 · **Python ≥ 3.10** · **License:** MIT
 
 Multi-engine maritime compliance calculator: **EU ETS**, **FuelEU Maritime**,
 **CII rating**, and **allowance/charterparty allocation**. All monetary values

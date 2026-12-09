@@ -799,8 +799,10 @@ MIT License
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.0.6 | 2026-12-09 | EU ETS coverage-factor derivation fix: `compute()` derives the factor from `voyage_type`, case-insensitive input, unknown types raise `ValueError` |
 | 1.0.5 | 2026-12-01 | LFO emission-factor correction (3.114 → 3.151, Annex I Part A point 2); README/CITATION version sync |
-| 1.0.4 | 2026-11-29 | FuelEU auditability precision pass; repo/docs cleanup |
+| 1.0.4 | 2026-12-01 | LFO emission-factor correction (first release of the fix; superseded by 1.0.5, which corrected the packaging metadata) |
+| 1.0.3 | 2026-11-29 | FuelEU auditability precision pass; repo/docs cleanup |
 | 1.0.2 | 2026-08-16 | FuelEU compliance-model audit fix |
 | 1.0.1 | 2026-08-16 | CII compliance audit fix |
 | 1.0.0 | 2026-08-11 | Initial release: EU ETS, FuelEU, CII, Charterparty Allocation |

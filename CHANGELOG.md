@@ -5,7 +5,56 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [1.0.6] — 2026-12-09 — EU ETS coverage-factor derivation fix
+
+### Fixed
+- **`ETSEngine.compute()` now derives the EU ETS coverage factor from each record's
+  `voyage_type` when no explicit `coverage_factor` is passed.** The `coverage_factor`
+  parameter previously defaulted to `COVERAGE_INTRA` (100%) for every voyage type, so an
+  `EXTRA`-EU/EEA voyage submitted through the Python API without a coverage factor was
+  charged at 100% instead of the regulated 50% — approximately **double** the correct
+  amount. A 1,000 t VLSFO `EXTRA` voyage at EUR 80/t reported EUR 253,048.00 and now
+  reports EUR 126,524.00.
+- **Callers who omitted the coverage factor may have seen doubled `EXTRA` results.**
+  The `ets` and `allocate` CLI commands resolve the factor and pass it in explicitly,
+  so they were unaffected, as was any caller that supplied `coverage_factor` itself.
+- `compute_voyage_aggregate()` delegates to `compute()` and therefore shared the defect;
+  it is corrected by the same change.
+- `get_coverage_factor()` is now **case-insensitive**. `voyage_type="extra"` previously
+  fell through to the 75% planning default instead of 50%.
+
+### Changed
+- **Breaking:** `get_coverage_factor()` raises `ValueError` for a `voyage_type` it does not
+  recognise. It previously returned a flat 75% for anything other than `INTRA`/`EXTRA`,
+  including misspellings. Scripts passing a lower-case or unrecognised value will now raise
+  instead of silently computing a figure.
+- An explicit `coverage_factor` (CLI: `--eu-ets-coverage`) still takes precedence over the
+  derived value.
+
+### Notes
+- `voyage_type="MIXED"` returns 0.75. This is a **planning default internal to this
+  codebase, not a regulatory value** — Regulation (EU) 2015/757 defines no mixed-voyage
+  category. Callers with a known intra/extra-EU split should pass an explicit coverage
+  factor. Requiring a real figure for `MIXED` would change CLI behaviour and is deferred
+  to a later release with notice.
+
+### Known limitations
+- `compute_voyage_aggregate()` totals each record correctly for a list mixing voyage types,
+  but the aggregate it returns reports only the **first** record's coverage factor.
+  Unchanged in this release.
+
+### Tests
+- 173 tests pass (165 existing plus 8 new in `tests/test_ets_coverage.py`) covering INTRA,
+  EXTRA, lower-case input, MIXED, unknown-value rejection, explicit override, mixed-type
+  record lists and `compute_voyage_aggregate()`.
+
+---
+
 ## [1.0.5] — 2026-12-01 — LFO emission-factor correction
+
+*Released to PyPI twice on 2026-12-01: as **1.0.4** at 12:48 UTC with the LFO fix but
+before the README/CITATION version sync, then as **1.0.5** at 12:51 UTC with the packaging
+metadata corrected. Both describe this same code change; 1.0.4 is superseded.*
 
 ### Fixed
 - **LFO emission factor corrected from 3.114 to 3.151 t CO₂/t fuel.** LFO (ISO 8217 grades RMA–RMD)
@@ -19,7 +68,6 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [1.0.3] — 2026-11-29 — FuelEU auditability precision pass and repository cleanup
 ## [1.0.3] — 2026-11-29 — FuelEU auditability precision pass and repository cleanup
 
 ### Added
